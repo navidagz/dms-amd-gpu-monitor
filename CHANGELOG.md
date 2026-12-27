@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file.
 
+## [4.4.0]
+
+### Changed
+
+- Use `DeviceIcon` for detected GPUs, widget variants, the settings preview, and both bar orientations. New widgets default to the GPU glyph; existing icon choices are preserved.
+
 ## [4.3.0]
 
 ### Changed
