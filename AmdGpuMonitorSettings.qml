@@ -4,6 +4,7 @@ import qs.Modules.Plugins
 import qs.Services
 import qs.Widgets
 import qs.DCommon.Widgets
+import qs.Modules.ProcessList
 
 PluginSettings {
     id: root
@@ -39,7 +40,7 @@ PluginSettings {
                 gpuPci: gpu.pci,
                 gpuType: gpu.type || "",
                 description: variantDescription(gpu),
-                icon: variant.icon || "memory"
+                icon: variant.icon || "gpu"
             });
         }
         return adopted;
@@ -59,7 +60,7 @@ PluginSettings {
             const custom = !!(existing?.name && existing.originalName && existing.name !== existing.originalName);
             const keepName = custom || adopted.indexOf(gpu.pci) !== -1;
             const name = existing && keepName ? existing.name : gpu.name;
-            const icon = existing?.icon ? existing.icon : "memory";
+            const icon = existing?.icon || "gpu";
             const config = {
                 gpuPci: gpu.pci,
                 gpuType: gpuType,
@@ -270,9 +271,9 @@ PluginSettings {
                         anchors.rightMargin: Theme.spacingM
                         spacing: Theme.spacingM
 
-                        DIcon {
+                        DeviceIcon {
                             id: gpuIcon
-                            name: "memory"
+                            name: "gpu"
                             size: 20
                             color: Theme.surfaceVariantText
                             anchors.verticalCenter: parent.verticalCenter
@@ -356,10 +357,10 @@ PluginSettings {
 
                     property bool editing: false
                     property string pendingIcon: ""       // text-field value, empty = use picker
-                    property string pickerIcon: "memory"   // last dropdown selection
+                    property string pickerIcon: "gpu"    // last dropdown selection
 
                     function beginEdit() {
-                        const current = variantEntry.modelData.icon || "memory";
+                        const current = variantEntry.modelData.icon || "gpu";
                         nameEditField.text = variantEntry.modelData.name || "";
                         variantEntry.pendingIcon = current;
                         variantEntry.pickerIcon = current;
@@ -372,7 +373,7 @@ PluginSettings {
                         const variant = variantEntry.modelData;
                         const newName = nameEditField.text.trim() || variant.name || "AMD GPU";
                         // Text field wins if non-empty; otherwise the dropdown.
-                        const newIcon = variantEntry.pendingIcon || variantEntry.pickerIcon || "memory";
+                        const newIcon = variantEntry.pendingIcon || variantEntry.pickerIcon || "gpu";
                         root.updateVariant(variant.id, { name: newName, icon: newIcon });
                         variantEntry.editing = false;
                         ToastService.showInfo(`Updated widget: ${newName}`);
@@ -381,7 +382,7 @@ PluginSettings {
                     function resetEdit() {
                         const variant = variantEntry.modelData;
                         const originalName = variant.originalName || "AMD GPU";
-                        root.updateVariant(variant.id, { name: originalName, icon: "memory" });
+                        root.updateVariant(variant.id, { name: originalName, icon: "gpu" });
                         ToastService.showInfo(`Reset widget: ${originalName}`);
                     }
 
@@ -401,9 +402,9 @@ PluginSettings {
                         spacing: Theme.spacingS
                         visible: !variantEntry.editing
 
-                        DIcon {
+                        DeviceIcon {
                             id: variantIcon
-                            name: variantEntry.modelData.icon || "memory"
+                            name: variantEntry.modelData.icon || "gpu"
                             size: 20
                             color: Theme.surfaceVariantText
                             anchors.verticalCenter: parent.verticalCenter
@@ -537,8 +538,8 @@ PluginSettings {
                             width: parent.width
                             spacing: Theme.spacingS
 
-                            DIcon {
-                                name: variantEntry.pendingIcon || variantEntry.pickerIcon || "memory"
+                            DeviceIcon {
+                                name: variantEntry.pendingIcon || variantEntry.pickerIcon || "gpu"
                                 size: 20
                                 color: Theme.surfaceText
                                 anchors.verticalCenter: parent.verticalCenter
@@ -546,7 +547,7 @@ PluginSettings {
 
                             StyledText {
                                 width: parent.width - 20 - Theme.spacingS
-                                text: "Icon: pick from the dropdown or type a Material Symbol name. Leave the field empty to use the dropdown selection."
+                                text: "Icon: pick from the dropdown, type a Material Symbol name, or enter gpu for the GPU glyph. Leave the field empty to use the dropdown selection."
                                 font.pixelSize: Theme.fontSizeSmall
                                 color: Theme.surfaceVariantText
                                 wrapMode: Text.WordWrap
@@ -562,7 +563,7 @@ PluginSettings {
                                 id: iconTextField
                                 width: Math.max(120, parent.width - iconPicker.width - Theme.spacingS)
                                 height: iconPicker.height
-                                placeholderText: "e.g. shadow"
+                                placeholderText: "e.g. gpu"
                                 maximumLength: 60
                                 anchors.verticalCenter: parent.verticalCenter
                                 onTextEdited: {

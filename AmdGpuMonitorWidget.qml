@@ -6,6 +6,7 @@ import qs.Common
 import qs.Widgets
 import qs.DCommon.Widgets
 import qs.Modules.Plugins
+import qs.Modules.ProcessList
 
 import "components/shared" as Shared
 
@@ -63,7 +64,7 @@ PluginComponent {
     // gpuIndex is kept only as a fallback for variants created before this.
     property string gpuPci: (variantData?.gpuPci ?? "").toString()
     property string popoutStyle: variantData?.popoutStyle ?? pluginData.popoutStyle ?? "default"
-    readonly property string widgetIcon: (variantData?.icon && String(variantData.icon)) ? variantData.icon : "memory"
+    readonly property string widgetIcon: (variantData?.icon && String(variantData.icon)) ? variantData.icon : "gpu"
     readonly property string displayName: (variantData?.name && String(variantData.name)) ? variantData.name : root.gpuName
     property int processListHeight: Math.max(100, Math.min(750, parseInt(variantData?.processListHeight ?? pluginData.processListHeight ?? "250") || 250))
     property string processSort: (variantData?.processSort ?? pluginData.processSort ?? "vram").toString()
@@ -341,7 +342,7 @@ PluginComponent {
         Row {
             spacing: Theme.spacingS
 
-            DIcon {
+            DeviceIcon {
                 name: root.widgetIcon
                 size: root.iconSize
                 color: root.statsError ? Theme.error : Theme.widgetIconColor
@@ -395,7 +396,7 @@ PluginComponent {
         Column {
             spacing: 1
 
-            DIcon {
+            DeviceIcon {
                 name: root.widgetIcon
                 size: root.iconSize
                 color: root.statsError ? Theme.error : Theme.widgetIconColor

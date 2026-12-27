@@ -114,7 +114,7 @@ To add a GPU widget to your bar:
 2. Scroll to **Configured Widgets** — each detected GPU already has a variant
 3. Go to **Add Widget** and pick the variant you want
 
-You can also **edit** a variant's display name and icon inline: click the edit (pencil) button, change the name and Material Symbol icon, then save. Use the reset button to restore the original detected name and icon.
+You can also **edit** a variant's display name and icon inline: click the edit (pencil) button, change the name and icon (`gpu` or a Material Symbol name), then save. Use the reset button to restore the original detected name and icon.
 
 Legacy variants from older plugin versions appear with a `(legacy)` tag and can be safely removed.
 

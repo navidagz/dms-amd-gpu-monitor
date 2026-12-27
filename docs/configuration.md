@@ -67,7 +67,7 @@ GPUs are discovered automatically using `amdgpu_top -J -n 1` and matched by PCI 
 
 #### Editing a variant
 
-Click the pencil icon on a configured widget to change its display name and Material Symbol icon. Leave the icon text field empty to use the icon picked from the dropdown. Click **Save** to apply, or **Cancel** to discard changes.
+Click the pencil icon on a configured widget to change its display name and icon. Type `gpu` for the GPU glyph or enter a Material Symbol name. Leave the icon text field empty to use the icon picked from the dropdown. Click **Save** to apply, or **Cancel** to discard changes.
 
 Click the reset icon to restore the widget's original detected name and default icon.
 
